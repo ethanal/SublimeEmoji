@@ -17,8 +17,7 @@ def load_emoji():
             continue
 
         code = line.split(';')[0].strip()
-        emoji = line.split('#')[1].strip().split(' ')[0]
-        name = ' '.join((line.split('#')[1].strip().split(' ')[1:999]))
+        emoji, name = line.split('#', 1)[1].strip().split(None, 1)
         names[code] = name
         name = name.title()
         data.append([code, emoji, name, "{} {} ({})".format(emoji, name, code)])
